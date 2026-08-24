@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Akka ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+    <div class="stars"></div>
+    <div class="stars stars-2"></div>
+    <div class="nebula"></div>
+</div>
+
+<div id="particleContainer"></div>
+<div id="confettiContainer"></div>
+<div id="heartContainer"></div>
+
+
+<!-- =====================================================
+     MUSIC
+===================================================== -->
+
+<audio id="birthdayMusic" loop>
+    <source src="assets/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+    🎵
+</button>
+
+
+<!-- =====================================================
+     PROGRESS
+===================================================== -->
+
+<div class="progress-container">
+
+    <div class="progress-line">
+        <div id="progressBar"></div>
+    </div>
+
+    <span id="progressText">1 / 9</span>
+
+</div>
+
+
+<!-- =====================================================
+     SCREEN 1
+===================================================== -->
+
+<section class="screen active" id="screen1">
+
+    <div class="hero-content">
+
+        <div class="sparkle">✦</div>
+
+        <p class="eyebrow">
+            A LITTLE SURPRISE FOR YOU
+        </p>
+
+        <h1>
+            Hey,
+            <span>Akka</span>
+            ❤️
+        </h1>
+
+        <p class="hero-text">
+            Some people make life brighter...
+            <br>
+            <span>For me, that's you.</span>
+        </p>
+
+        <div class="scroll-hint">
+            ✦
+        </div>
+
+        <button class="primary-btn" onclick="startExperience()">
+            <span>🎁</span>
+            Begin Your Surprise
+        </button>
+
+        <p class="tiny-text">
+            Made  by your brother
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 2 - LETTER
+===================================================== -->
+
+<section class="screen" id="screen2">
+
+    <div class="content">
+
+        <p class="section-number">
+            SURPRISE 01
+        </p>
+
+        <h2>
+            A Little
+            <span>Message</span>
+        </h2>
+
+        <p class="description">
+            Before we continue...
+            there's something I want you to read.
+        </p>
+
+
+        <div
+            class="envelope-wrapper"
+            id="envelopeWrapper"
+            onclick="openEnvelope()"
+        >
+
+            <div class="envelope-shadow"></div>
+
+            <div class="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    💌
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-seal">
+                    ❤️
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="envelopeHint" class="hint">
+            Tap the envelope
+        </p>
+
+
+        <div class="letter-card hidden" id="letterCard">
+
+            <div class="letter-top">
+                💌
+            </div>
+
+            <p class="letter-greeting">
+                Dear Akka,
+            </p>
+
+            <p>
+                I may not always say these things out loud,
+                but today I wanted to make sure you know.
+            </p>
+
+            <p>
+                Thank you for all the little things,
+                the laughs, the arguments, the memories,
+                and for simply being there.
+            </p>
+
+            <p>
+                I'm really lucky to have you as my Akka. ❤️
+            </p>
+
+            <p class="letter-ending">
+                Happy Birthday! 🎂
+            </p>
+
+            <button class="next-btn" onclick="goToScreen(3)">
+                Continue →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 3 - MEMORIES
+===================================================== -->
+
+<section class="screen" id="screen3">
+
+    <div class="content">
+
+        <p class="section-number">
+            SURPRISE 02
+        </p>
+
+        <h2>
+            Memory
+            <span>Lane</span>
+        </h2>
+
+        <p class="description">
+            Some moments deserve to stay forever. 📸
+        </p>
+
+
+        <div class="memory-slider">
+
+            <button
+                class="slider-btn left"
+                onclick="previousMemory()"
+            >
+                ‹
+            </button>
+
+
+            <div class="polaroid" id="polaroid">
+
+                <div class="photo-frame">
+
+                   <img
+                   id="memoryImage"
+                   src="assets/memory1.jpeg"
+                   alt="Memory"
+                   onload="hidePhotoPlaceholder()"
+                   onerror="showPhotoPlaceholder()"
+                   >
+
+                    <div
+                        class="photo-placeholder"
+                        id="photoPlaceholder"
+                    >
+                    </div>
+
+                </div>
+
+                <p id="memoryCaption">
+                    One of the memories
+                    I'll always keep close. ❤️
+                </p>
+
+            </div>
+
+
+            <button
+                class="slider-btn right"
+                onclick="nextMemory()"
+            >
+                ›
+            </button>
+
+        </div>
+
+
+        <div class="memory-dots" id="memoryDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+
+        <button class="primary-btn small" onclick="goToScreen(4)">
+            ❤️ Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 4 - HEART
+===================================================== -->
+
+<section class="screen" id="screen4">
+
+    <div class="content">
+
+        <p class="section-number">
+            SURPRISE 03
+        </p>
+
+        <h2>
+            From My
+            <span>Heart</span> ❤️
+        </h2>
+
+        <div class="heart-stage">
+
+            <div class="glowing-heart">
+                ❤️
+            </div>
+
+            <div
+                class="heart-text"
+                id="heartText"
+            >
+                I don't say this often...
+            </div>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            id="heartButton"
+            onclick="nextHeartMessage()"
+        >
+            ❤️ Tell Me More
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 5 - MINI GAME
+===================================================== -->
+
+<section class="screen" id="screen5">
+
+    <div class="content">
+
+        <p class="section-number">
+            SURPRISE 04
+        </p>
+
+        <h2>
+            A Tiny
+            <span>Game</span> 🎮
+        </h2>
+
+        <p class="description">
+            Let's see how well you know your brother. 😏
+        </p>
+
+
+        <div class="quiz-card">
+
+            <p class="question-number" id="questionNumber">
+                Question 1 / 3
+            </p>
+
+            <h3 id="questionText">
+                Who annoys Akka the most? 😂
+            </h3>
+
+
+            <div class="answers" id="answers">
+
+                <button onclick="answerQuestion(0)">
+                    Mom
+                </button>
+
+                <button onclick="answerQuestion(1)">
+                    Dad
+                </button>
+
+                <button onclick="answerQuestion(2)">
+                    Your Brother 😎
+                </button>
+
+                <button onclick="answerQuestion(3)">
+                    Nobody
+                </button>
+
+            </div>
+
+
+            <p id="quizResult"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 6 - CAKE
+===================================================== -->
+
+<section class="screen" id="screen6">
+
+    <div class="content">
+
+        <p class="section-number">
+            SURPRISE 05
+        </p>
+
+        <h2>
+            Make A
+            <span>Wish</span> 🎂
+        </h2>
+
+        <p class="description">
+            Close your eyes, Akka...
+        </p>
+
+
+        <div class="cake-wrapper">
+
+            <div class="cake-candle">
+
+                <div
+                    class="flame"
+                    id="flame"
+                ></div>
+
+            </div>
+
+            <div class="cake cake-top"></div>
+
+            <div class="cake cake-middle"></div>
+
+            <div class="cake cake-bottom"></div>
+
+            <div class="cake-plate"></div>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            id="candleButton"
+            onclick="blowCandles()"
+        >
+            🕯️ Blow The Candles
+        </button>
+
+
+        <p
+            id="cakeMessage"
+            class="cake-message"
+        ></p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 7 - GIFT
+===================================================== -->
+
+<section class="screen" id="screen7">
+
+    <div class="content">
+
+        <p class="section-number">
+            ONE LAST SURPRISE
+        </p>
+
+        <h2>
+            Your Secret
+            <span>Gift</span> 🎁
+        </h2>
+
+        <p class="description">
+            There's something waiting for you...
+        </p>
+
+
+        <div
+            class="gift-wrapper"
+            id="giftWrapper"
+            onclick="openGift()"
+        >
+
+            <div class="gift-glow"></div>
+
+            <div class="gift-box">
+
+                <div class="gift-lid">
+
+                    <div class="ribbon-horizontal"></div>
+
+                </div>
+
+                <div class="gift-body">
+
+                    <div class="ribbon-vertical"></div>
+
+                </div>
+
+                <div class="bow">
+                    🎀
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="openGift()"
+        >
+            🎁 View Your Gift
+        </button>
+
+        <p class="tiny-text">
+            Something special is waiting...
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 8 - CLUES
+===================================================== -->
+
+<section class="screen" id="screen8">
+
+    <div class="content">
+
+        <p class="section-number">
+            CLASSIFIED 🎁
+        </p>
+
+        <h2 id="clueTitle">
+            🔍 CLUE #1
+        </h2>
+
+
+        <div class="clue-container">
+
+            <div class="clue-icon">
+                🔐
+            </div>
+
+            <div
+                class="clue-card"
+                id="clueCard"
+            >
+
+                <p id="clueText">
+                    It's something that captures a moment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <p class="clue-warning">
+            ⚠️ The actual gift remains hidden.
+        </p>
+
+
+        <button
+            class="primary-btn"
+            id="clueButton"
+            onclick="nextClue()"
+        >
+            🔍 Reveal Next Clue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SCREEN 9 - COUNTDOWN
+===================================================== -->
+
+<section class="screen" id="screen9">
+
+    <div class="content">
+
+        <div class="secret-gift-icon">
+            🎁
+        </div>
+
+        <p class="section-number">
+            THE SECRET
+        </p>
+
+        <h2>
+            Your Gift Is
+            <span>Coming...</span>
+        </h2>
+
+
+        <p class="description">
+            I'm not showing you the actual gift yet. 🤫
+        </p>
+
+
+        <div class="countdown-container">
+
+            <div class="countdown-item">
+
+                <strong id="days">
+                    14
+                </strong>
+
+                <span>
+                    DAYS
+                </span>
+
+            </div>
+
+
+            <div class="countdown-item">
+
+                <strong id="hours">
+                    00
+                </strong>
+
+                <span>
+                    HOURS
+                </span>
+
+            </div>
+
+
+            <div class="countdown-item">
+
+                <strong id="minutes">
+                    00
+                </strong>
+
+                <span>
+                    MINUTES
+                </span>
+
+            </div>
+
+
+            <div class="countdown-item">
+
+                <strong id="seconds">
+                    00
+                </strong>
+
+                <span>
+                    SECONDS
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="gift-note">
+
+           <p>💖 Some memories are too special to stay ordinary.</p>
+           <p>✨ So I planned something special for you.</p>
+           <p>🤫 You’ll understand when the time comes.</p>
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="goToFinal()"
+        >
+            ❤️ I'll Wait
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL SCREEN
+===================================================== -->
+
+<section class="screen final-screen" id="finalScreen">
+
+    <div class="final-content">
+
+        <div class="final-stars">
+            ✦ ✧ ✦
+        </div>
+
+        <div class="final-heart">
+            ❤️
+        </div>
+
+        <p class="final-eyebrow">
+            ONE LAST THING...
+        </p>
+
+
+        <h1>
+            HAPPY
+            <br>
+            BIRTHDAY
+            <br>
+            <span>AKKA</span>
+        </h1>
+
+
+        <div class="final-divider">
+            ✦
+        </div>
+
+
+        <p class="final-message">
+
+            No matter how much we fight,
+            tease or annoy each other...
+
+            <br><br>
+
+            You'll always be one of the
+            most special people in my life.
+
+            <br><br>
+
+            I'm really lucky to call you
+            my Akka. ❤️
+
+        </p>
+
+
+        <div class="final-signature">
+            — Your Brother ❤️
+        </div>
+
+
+        <div class="final-celebration">
+            🎉 &nbsp; 🎂 &nbsp; ❤️ &nbsp; 🎉
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
